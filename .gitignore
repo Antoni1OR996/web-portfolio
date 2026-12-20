@@ -1,0 +1,29 @@
+# Dependencias y builds
+node_modules/
+dist/
+dist-ssr/
+
+# Variables de entorno (manteniendo la plantilla de ejemplo)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing y cobertura
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Configuración local de Claude Code (mantiene .claude/agents/ en Git)
+.claude/settings.local.json
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
