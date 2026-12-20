@@ -1,4 +1,4 @@
----
+git a---
 name: desarrollador
 description: Usar proactivamente para implementar componentes React, estilos Tailwind CSS, modo oscuro y claro, traducciones ES/EN, integración con GitHub API y formulario conectado a n8n una vez aprobado el plan de fase.
 model: sonnet

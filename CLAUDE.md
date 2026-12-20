@@ -1,18 +1,18 @@
-# CLAUDE.md — Portfolio Profesional de Antoni Orengo
-
 # Contexto Global del Proyecto: Portfolio Profesional de Antoni Orengo
 
 ## 1. Datos Reales del Propietario (Fuente de Verdad)
+
 - **Nombre:** Antoni Orengo
 - **Titular profesional:** Full-Stack Developer | IA & Automatización de Workflows
 - **Objetivo:** Conseguir primer empleo como desarrollador junior y mantener el portfolio vivo y actualizado de forma continua.
 - **Email:** AntoniOrengoRoset@gmail.com
 - **GitHub:** https://github.com/Antoni1OR996
 - **LinkedIn:** https://www.linkedin.com/in/antoni-orengo-roset/
-- **Foto de perfil:** `/images/perfil-antoni-orengo.jpeg` (o `.webp` dentro de `public/images/`)
+- **Foto de perfil:** `/images/perfil.jpg` (o `.webp` dentro de `public/images/`)
 - **CV descargable:** `/cv-antoni-orengo.pdf` (botón de descarga al final de la página)
 
 ## 2. Stack Tecnológico
+
 - **Frontend:** React + JavaScript (ES6+, sin TypeScript) + Vite + Tailwind CSS
 - **Iconos:** `lucide-react`
 - **Datos:** Sin base de datos. Contenido estático en `src/data/` y proyectos dinámicos consumidos desde la API pública de GitHub (`https://api.github.com/users/Antoni1OR996/repos`).
@@ -21,6 +21,7 @@
 - **Despliegue:** Contenedor Docker multi-stage (Node build + Nginx) conectado a GitHub con despliegue automático en Render (dominio gratuito).
 
 ## 3. Requisitos Funcionales y de Diseño
+
 - **Estética:** Monocromo puro, minimalista, mobile-first y totalmente responsive.
 - **Temas (Dark / Light):**
   - Modo oscuro (por defecto): negros elegantes / obsidiana y tipografía blanca de alto contraste.
@@ -35,7 +36,9 @@
 - **Animaciones:** Únicamente transiciones CSS sutiles y minimalistas (sin librerías pesadas de animación).
 
 ## 4. REGLA ESTRICTA DE DELEGACIÓN (Para la Sesión Principal)
+
 La sesión principal de Claude Code actúa **exclusivamente como coordinadora**:
+
 - **PROHIBIDO** crear, editar o borrar archivos de código (`src/`, `tests/`, `public/`, `Dockerfile`, `nginx.conf`, `render.yaml`, `package.json`) directamente desde la sesión principal.
 - **PROHIBIDO** realizar revisiones de código, auditorías de seguridad o planificación arquitectónica directamente desde la sesión principal.
 - Toda tarea técnica debe delegarse **automáticamente** al subagente correspondiente definido en `.claude/agents/`:
@@ -47,5 +50,23 @@ La sesión principal de Claude Code actúa **exclusivamente como coordinadora**:
   6. Dockerización y despliegue automático en Render -> `despliegue`
 
 ## 5. REGLA DE APROBACIÓN PASO A PASO (Obligatoria)
+
 El usuario quiere control total sobre cada decisión técnica y de arquitectura:
-- Antes de crear archivos, modificar
+
+- Antes de crear archivos, modificar código existente, instalar dependencias o ejecutar despliegues, **detenerse siempre**.
+- Presentar de forma breve y clara: qué se va a hacer, qué archivos se tocarán, qué decisiones técnicas se toman y por qué.
+- **Esperar aprobación explícita del usuario** antes de ejecutar el siguiente subagente o aplicar cambios.
+
+## 6. Estructura del Proyecto y Convenciones
+
+- Componentes en `src/components/{layout,sections,ui}/`.
+- Datos e internacionalización en `src/data/` y `src/i18n/`.
+- Servicios externos (GitHub API y webhook n8n) encapsulados en `src/services/`.
+- Nunca subir `.env`, `node_modules/` ni `dist/` a Git; mantener `.env.example` sincronizado.
+- Fases de construcción:
+  - Fase 1: Base Vite + Tailwind, layout mobile-first, sidebar, Sobre mí y tema oscuro/claro.
+  - Fase 2: Selector ES/EN y sección Habilidades (con IA y Workflows).
+  - Fase 3: Portfolio dinámico conectado a GitHub API con clasificación por tipo.
+  - Fase 4: Formulario de contacto con n8n y descarga del CV al final.
+  - Fase 5: Revisión integral y suite profesional de tests (ESLint, Vitest, Playwright).
+  - Fase 6: Auditoría de seguridad, Docker multi-stage + Nginx y configuración de Render.
