@@ -56,6 +56,7 @@ El usuario quiere control total sobre cada decisión técnica y de arquitectura:
 - Antes de crear archivos, modificar código existente, instalar dependencias o ejecutar despliegues, **detenerse siempre**.
 - Presentar de forma breve y clara: qué se va a hacer, qué archivos se tocarán, qué decisiones técnicas se toman y por qué.
 - **Esperar aprobación explícita del usuario** antes de ejecutar el siguiente subagente o aplicar cambios.
+- **Ideas de diseño:** se registran en `IDEAS.md` (raíz) cuando el usuario las comenta, sin implementarlas. El `orquestador` debe leer `IDEAS.md` al planificar cada fase y proponer cuáles encajan; solo entran en la fase las que el usuario apruebe.
 - **Commits:** los realiza la sesión principal únicamente cuando el usuario lo pide de forma explícita (normalmente al cerrar cada fase aprobada por `revisor`), con mensaje descriptivo. Los subagentes nunca hacen commit ni push. Nunca se hace `push` sin petición expresa del usuario.
 
 ## 6. Estructura del Proyecto y Convenciones

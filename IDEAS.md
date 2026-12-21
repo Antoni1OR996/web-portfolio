@@ -1,0 +1,26 @@
+# IDEAS.md — Banco de ideas de diseño y mejoras
+
+Registro vivo de ideas durante el desarrollo. Las ideas **no se implementan** hasta que el usuario las aprueba y entran en una fase. El `orquestador` lo lee al planificar cada fase.
+
+## Pendientes
+
+- [ ] Anillo de foco del botón ES: queda cuadrado en el lado derecho y se solapa con EN · Selector de idioma · Fase 6 (pulido) · Propuesta: `focus-visible:z-10`.
+- [ ] `transition-colors` anima también `outline-color` y retrasa 200 ms el anillo de foco · Selector de idioma y tema · Fase 6 · Propuesta: `transition-[background-color,color]`.
+- [ ] Comprobar que "Contacta" se activa en el enlace activo al llegar al final de la página con contenido real · Navegación (`useActiveSection`) · Fase 5/6.
+- [ ] Traducir el `<meta description>` de `index.html` según idioma · SEO · Fase 6.
+- [ ] Ampliar la foto de perfil: al pasar el ratón por encima (escritorio) o al pulsarla (móvil) · Sidebar / Avatar · Fase por decidir · Nota: sin modal pesado, solo transición CSS; la foto actual es 512x512, suficiente para ampliar; si es un visor al hacer clic, cuidar accesibilidad (teclado y Escape).
+- [ ] Footer con botón de descarga del CV (`/cv-antoni-orengo.pdf`) · Layout · Fase 5.
+
+## Aprobadas (asignadas a una fase)
+
+_(ninguna todavía)_
+
+## Descartadas
+
+- Mover el foco al abrir el menú móvil (o `inert` en `<main>`) · decisión del usuario en la revisión de la Fase 1.
+- Subir el contraste de `--c-line` (bordes) · decisión del usuario en la revisión de la Fase 1.
+- Cambiar `aria-current="true"` a `"location"` · decisión del usuario en la revisión de la Fase 1.
+
+## Cómo añadir una idea
+
+Dile la idea a la sesión principal en el chat. Se apunta aquí con: descripción, sección afectada y fase sugerida. Nada se implementa sin tu aprobación.
