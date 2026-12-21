@@ -32,11 +32,12 @@ const es = {
   sections: {
     about: {
       title: 'Sobre mí',
-      placeholder: 'Contenido de la sección Sobre mí próximamente.',
+      intro: 'Soy desarrollador web en formación: curso el último año de DAW y, además, el Grado en Ingeniería Informática.',
+      background: 'Antes pasé cuatro años como técnico de laboratorio en I+D+i. Allí aprendí a trabajar con rigor, estandarizar procesos y resolver anomalías con método, y así afronto también el código.',
+      current: 'Desarrollo aplicaciones web con PHP y Laravel, como una para crear y gestionar etiquetas alimentarias. Ahora estoy aprendiendo React y automatización con n8n y agentes de IA, y busco seguir creciendo en un equipo.',
     },
     skills: {
       title: 'Habilidades',
-      placeholder: 'Contenido de la sección Habilidades próximamente.',
     },
     portfolio: {
       title: 'Portfolio',
@@ -45,6 +46,39 @@ const es = {
     contact: {
       title: 'Contacta',
       placeholder: 'Contenido de la sección Contacta próximamente.',
+    },
+  },
+  skills: {
+    groups: {
+      ai: 'IA y Workflows',
+      frontend: 'Frontend',
+      backend: 'Backend y Datos',
+      devops: 'DevOps y Cloud',
+      learning: 'Aprendiendo',
+      languages: 'Idiomas',
+    },
+    items: {
+      aiAgents: 'Agentes de IA',
+      agentProgramming: 'Programación asistida por agentes',
+      responsive: 'Diseño responsivo',
+      mvc: 'Arquitectura MVC',
+      awsFoundations: 'AWS Cloud Foundations (en curso)',
+      spanish: 'Español (nativo)',
+      valencian: 'Valenciano (nativo)',
+      english: 'Inglés (B2)',
+    },
+  },
+  featured: {
+    title: 'Proyectos destacados',
+    inDevelopment: 'En desarrollo',
+    viewCode: 'Ver código en GitHub',
+    foodLabels: {
+      name: 'Etiquetas alimentarias',
+      summary: 'Aplicación donde te registras y creas etiquetas de alimentos con descripción, código de barras, datos de envasado y otras características. Cada etiqueta se guarda en base de datos con su categoría y el usuario que la creó, y la página permite filtrarlas. El código está en GitHub para que cualquiera pueda desplegarla.',
+    },
+    emailAssistant: {
+      name: 'Asistente de correo',
+      summary: 'Un agente lee el correo, entiende el contexto, lo clasifica por importancia y tema, y redacta una respuesta. Tú decides: la apruebas para enviarla, pides que la rehaga o la guardas en borradores. Además, registra los correos en un Excel.',
     },
   },
 }
