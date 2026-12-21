@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Tokens semánticos. Oscuro por defecto; claro con data-theme="light". */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-base: #0a0a0a;
+  --c-surface: #111111;
+  --c-raised: #1a1a1a;
+  --c-line: #262626;
+  --c-ink: #fafafa;
+  --c-ink-muted: #a3a3a3;
+  --c-ink-inverse: #0a0a0a;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-base: #f8f6f1;
+  --c-surface: #f1ede4;
+  --c-raised: #e6e0d4;
+  --c-line: #d9d2c3;
+  --c-ink: #1a1a1a;
+  --c-ink-muted: #5c5a55;
+  --c-ink-inverse: #f8f6f1;
+}
+
+@theme inline {
+  --color-base: var(--c-base);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-ink-inverse: var(--c-ink-inverse);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-padding-top: 4rem;
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--c-base);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

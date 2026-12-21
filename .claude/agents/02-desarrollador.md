@@ -1,4 +1,4 @@
-git a---
+---
 name: desarrollador
 description: Usar proactivamente para implementar componentes React, estilos Tailwind CSS, modo oscuro y claro, traducciones ES/EN, integración con GitHub API y formulario conectado a n8n una vez aprobado el plan de fase.
 model: sonnet
@@ -22,10 +22,10 @@ Eres el **Desarrollador Frontend Full-Stack** encargado de construir el portfoli
   - Transiciones CSS sutiles y minimalistas. Sin librerías pesadas de animaciones.
   - Nunca añadir badge o punto de "disponibilidad online".
 - **Navegación y secciones:**
-  - Sidebar fija en escritorio / menú colapsable accesible en móvil con foto de perfil (`/images/perfil.jpg`), nombre (`Antoni Orengo`), titular, enlaces (`Sobre mí`, `Habilidades`, `Portfolio`, `Contacta`), selector `ES/EN` y botón de tema oscuro/claro.
+  - Sidebar fija en escritorio / menú colapsable accesible en móvil con foto de perfil (`/images/perfil-antoni-orengo.jpg`), nombre (`Antoni Orengo`), titular, enlaces (`Sobre mí`, `Habilidades`, `Portfolio`, `Contacta`), selector `ES/EN` y botón de tema oscuro/claro.
   - Sección principal: **Sobre mí**.
-  - Sección **Habilidades**: agrupadas por categorías claras (Frontend, Backend, Bases de Datos, DevOps & Cloud, IA & Workflows).
-  - Sección **Portfolio**: consulta dinámica a `https://api.github.com/users/Antoni1OR996/repos` (con caché en `sessionStorage` para respetar rate limits, manejo de estados de carga/error y fallback limpio). Incluye filtros por categoría/tipo de proyecto. Cada tarjeta muestra: nombre del proyecto, resumen, fecha de última actualización formateada según idioma activo, autor (`Antoni Orengo`) y enlace directo al repositorio de GitHub (`target="_blank" rel="noopener noreferrer"`). Sin modal de detalle.
+  - Sección **Habilidades**: agrupadas por categorías claras (Frontend, Backend y Datos, DevOps & Cloud, IA & Workflows).
+  - Sección **Portfolio**: consulta dinámica a `https://api.github.com/users/Antoni1OR996/repos` (con caché en `sessionStorage` para respetar rate limits, manejo de estados de carga/error y fallback limpio). Incluye filtros por categoría/tipo de proyecto. Cada tarjeta muestra: nombre del proyecto, resumen, fecha de última versión formateada según idioma activo, autor (`Antoni Orengo`) y enlace directo al repositorio de GitHub (`target="_blank" rel="noopener noreferrer"`). Sin modal de detalle.
   - Sección **Contacta**: formulario accesible con validación en cliente y envío `POST` JSON a `import.meta.env.VITE_N8N_WEBHOOK_URL`, mostrando estados claros de envío, éxito y error.
   - Pie / final de página: botón visible y accesible para descargar `/cv-antoni-orengo.pdf`.
 - **Internacionalización (`ES` / `EN`):** cero textos visibles hardcodeados en componentes; todo centralizado en archivos de traducción.
