@@ -41,7 +41,6 @@ const en = {
     },
     portfolio: {
       title: 'Portfolio',
-      placeholder: 'Portfolio section content coming soon.',
     },
     contact: {
       title: 'Contact',
@@ -68,10 +67,43 @@ const en = {
       english: 'English (B2)',
     },
   },
+  portfolio: {
+    summaries: {
+      foodLabels: 'A web app with user sign-up for creating, saving and filtering food labels, including barcode and packaging details.',
+    },
+    noSummary: 'No description yet.',
+    lastVersion: 'Latest version',
+    author: 'Author',
+    viewCode: 'View code on GitHub',
+    filters: {
+      label: 'Filter by type',
+      all: 'All',
+    },
+    types: {
+      'web-app': 'Web apps',
+      frontend: 'Frontend',
+      java: 'Java',
+      automation: 'Automation',
+      other: 'Other',
+    },
+    loading: 'Loading projects...',
+    loaded: 'Projects loaded',
+    empty: 'There are no projects to show yet.',
+    error: {
+      generic: 'Projects could not be loaded.',
+      rateLimit: 'GitHub has temporarily limited requests.',
+      retryAt: 'You can retry at {time}.',
+      retryLater: 'Please try again later.',
+    },
+    stale: 'Showing saved data: it could not be updated.',
+    retry: 'Retry',
+    retrying: 'Retrying...',
+    profileLink: 'View my GitHub profile',
+  },
   featured: {
     title: 'Featured projects',
     inDevelopment: 'In development',
-    viewCode: 'View code on GitHub',
+    viewInPortfolio: 'View in Portfolio',
     foodLabels: {
       name: 'Food labels',
       summary: 'A web app where you sign up and create food labels with a description, barcode, packaging details and other features. Each label is stored in a database with its category and author, and can be filtered on the page. The code is on GitHub and anyone can deploy it.',

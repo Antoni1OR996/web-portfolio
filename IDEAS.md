@@ -9,6 +9,9 @@ Registro vivo de ideas durante el desarrollo. Las ideas **no se implementan** ha
 - [ ] Comprobar que "Portfolio" y "Contacta" se activan en el menú (hoy no lo hacen en móvil/tablet vertical por ser secciones vacías) al llegar al final de la página con contenido real · Navegación (`useActiveSection`) · Fase 5/6.
 - [ ] Traducir el `<meta description>` de `index.html` según idioma · SEO · Fase 6.
 - [ ] Ampliar la foto de perfil: al pasar el ratón por encima (escritorio) o al pulsarla (móvil) · Sidebar / Avatar · Fase 6 · Nota: sin modal pesado, solo transición CSS; la foto actual es 512x512, suficiente para ampliar; si es un visor al hacer clic, cuidar accesibilidad (teclado y Escape).
+- [ ] Alto contraste de Windows (forced colors): el selector ES/EN y el enlace activo del menú no muestran cuál está seleccionado · Sidebar · Fase 6.
+- [ ] Separar el anillo de foco del contenido tras reintentar la carga · Portfolio · Fase 6 · Propuesta: `rounded-lg focus-visible:outline-offset-8!`.
+- [ ] Mover la composición de mensajes de `PortfolioSection.jsx` a `src/utils/portfolio.js` para poder probarla · Portfolio · Fase 6.
 - [ ] Footer con botón de descarga del CV (`/cv-antoni-orengo.pdf`) · Layout · Fase 5.
 
 ## Aprobadas (asignadas a una fase)

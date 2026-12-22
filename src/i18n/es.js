@@ -41,7 +41,6 @@ const es = {
     },
     portfolio: {
       title: 'Portfolio',
-      placeholder: 'Contenido de la sección Portfolio próximamente.',
     },
     contact: {
       title: 'Contacta',
@@ -68,10 +67,43 @@ const es = {
       english: 'Inglés (B2)',
     },
   },
+  portfolio: {
+    summaries: {
+      foodLabels: 'Aplicación web con registro de usuarios para crear, guardar y filtrar etiquetas de alimentos, con código de barras y datos de envasado.',
+    },
+    noSummary: 'Sin descripción todavía.',
+    lastVersion: 'Última versión',
+    author: 'Autor',
+    viewCode: 'Ver código en GitHub',
+    filters: {
+      label: 'Filtrar por tipo',
+      all: 'Todos',
+    },
+    types: {
+      'web-app': 'Aplicaciones web',
+      frontend: 'Frontend',
+      java: 'Java',
+      automation: 'Automatización',
+      other: 'Otros',
+    },
+    loading: 'Cargando proyectos...',
+    loaded: 'Proyectos cargados',
+    empty: 'Todavía no hay proyectos que mostrar.',
+    error: {
+      generic: 'No se han podido cargar los proyectos.',
+      rateLimit: 'GitHub ha limitado temporalmente las consultas.',
+      retryAt: 'Podrás reintentar a las {time}.',
+      retryLater: 'Inténtalo de nuevo más tarde.',
+    },
+    stale: 'Mostrando datos guardados: no se han podido actualizar.',
+    retry: 'Reintentar',
+    retrying: 'Reintentando...',
+    profileLink: 'Ver mi perfil de GitHub',
+  },
   featured: {
     title: 'Proyectos destacados',
     inDevelopment: 'En desarrollo',
-    viewCode: 'Ver código en GitHub',
+    viewInPortfolio: 'Ver en el Portfolio',
     foodLabels: {
       name: 'Etiquetas alimentarias',
       summary: 'Aplicación donde te registras y creas etiquetas de alimentos con descripción, código de barras, datos de envasado y otras características. Cada etiqueta se guarda en base de datos con su categoría y el usuario que la creó, y la página permite filtrarlas. El código está en GitHub para que cualquiera pueda desplegarla.',

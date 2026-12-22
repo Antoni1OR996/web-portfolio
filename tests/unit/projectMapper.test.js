@@ -127,7 +127,7 @@ describe('normalización y orden', () => {
       id: 99,
       name: AUTHORIZED,
       nameKey: 'featured.foodLabels.name',
-      summaryKey: 'featured.foodLabels.summary',
+      summaryKey: 'portfolio.summaries.foodLabels',
       description: 'Con espacios',
       updatedAt: '2026-05-10T12:00:00.000Z',
       url: `https://github.com/Antoni1OR996/${AUTHORIZED}`,

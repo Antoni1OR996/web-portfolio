@@ -8,7 +8,7 @@
 export const authorizedRepos = {
   'creador-etiquetas-alimentarias-cliente': {
     nameKey: 'featured.foodLabels.name',
-    summaryKey: 'featured.foodLabels.summary',
+    summaryKey: 'portfolio.summaries.foodLabels',
   },
 }
 

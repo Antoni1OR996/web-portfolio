@@ -5,7 +5,7 @@ export const featuredProjects = [
     nameKey: 'featured.foodLabels.name',
     summaryKey: 'featured.foodLabels.summary',
     tech: 'Laravel',
-    repoUrl: 'https://github.com/Antoni1OR996/creador-etiquetas-alimentarias-cliente',
+    sectionId: 'portfolio',
   },
   {
     id: 'email-assistant',
