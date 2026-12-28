@@ -19,9 +19,9 @@ export default function NavLinks({ onNavigate }) {
                 href={`#${id}`}
                 onClick={onNavigate}
                 aria-current={isActive ? 'true' : undefined}
-                className={`block rounded-md px-3 py-2 transition-colors duration-200 ${
+                className={`block rounded-md px-3 py-2 underline-offset-4 transition-[background-color,color] duration-200 ${
                   isActive
-                    ? 'bg-raised font-medium text-ink'
+                    ? 'bg-raised font-medium text-ink forced-colors:underline'
                     : 'text-ink-muted hover:bg-surface hover:text-ink'
                 }`}
               >

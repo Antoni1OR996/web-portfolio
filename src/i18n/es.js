@@ -1,6 +1,7 @@
 const es = {
   meta: {
-    title: 'Antoni Orengo | Portfolio',
+    title: 'Antoni Orengo | Full-Stack Developer',
+    description: 'Portfolio de Antoni Orengo, desarrollador web en formación: proyectos con PHP y Laravel, y aprendizaje de React, n8n y agentes de IA.',
   },
   a11y: {
     skipToContent: 'Saltar al contenido',
@@ -13,6 +14,7 @@ const es = {
   },
   avatar: {
     alt: 'Foto de perfil de Antoni Orengo',
+    zoom: 'Ampliar la foto de perfil',
   },
   nav: {
     about: 'Sobre mí',
@@ -61,6 +63,9 @@ const es = {
       subject: 'El asunto debe tener entre 3 y 120 caracteres.',
       message: 'El mensaje debe tener entre 10 y 2000 caracteres.',
     },
+    counter: '{count} / 2000 caracteres',
+    counterOverOne: '{count} / 2000 caracteres: sobra {over}',
+    counterOver: '{count} / 2000 caracteres: sobran {over}',
     submit: 'Enviar mensaje',
     opening: 'Se abrirá tu aplicación de correo con el mensaje preparado.',
     copied: 'El mensaje es largo: lo he copiado, pégalo en el correo.',

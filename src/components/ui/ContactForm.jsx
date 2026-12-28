@@ -3,6 +3,7 @@ import FormField from './FormField.jsx'
 import { profile } from '../../data/profile.js'
 import { useContactForm } from '../../hooks/useContactForm.js'
 import { useLanguage } from '../../hooks/useLanguage.js'
+import { countMessage, counterKey } from '../../utils/contactForm.js'
 
 const FIELDS = [
   { name: 'name', type: 'text', autoComplete: 'name' },
@@ -15,6 +16,10 @@ export default function ContactForm() {
   const { t } = useLanguage()
   const { values, errors, notice, handleChange, handleSubmit } = useContactForm(profile.email)
   const labels = { name: t('contact.fields.name'), email: t('contact.fields.email') }
+  const { count, over } = countMessage(values)
+  const counter = t(counterKey(over))
+    .replace('{count}', count)
+    .replace('{over}', over)
 
   return (
     <form noValidate onSubmit={(event) => handleSubmit(event, labels)} className="space-y-5">
@@ -23,7 +28,9 @@ export default function ContactForm() {
           key={field.name}
           id={`contact-${field.name}`}
           label={t(`contact.fields.${field.name}`)}
-          error={errors[field.name] ? t(`contact.errors.${errors[field.name]}`) : undefined}
+          error={errors.includes(field.name) ? t(`contact.errors.${field.name}`) : undefined}
+          hint={field.name === 'message' ? counter : undefined}
+          hintAlert={over > 0}
           value={values[field.name]}
           onChange={handleChange}
           {...field}

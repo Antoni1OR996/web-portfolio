@@ -31,7 +31,7 @@ export default function SiteHeader() {
 
   // Al pasar a escritorio el panel pasa a ser sidebar: se restablece el estado del menú.
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)')
+    const query = window.matchMedia('(min-width: 64rem)')
     const onChange = (event) => {
       if (event.matches) setOpen(false)
     }
@@ -56,7 +56,7 @@ export default function SiteHeader() {
           aria-controls={MENU_ID}
           aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
           onClick={() => setOpen((current) => !current)}
-          className="inline-flex size-10 items-center justify-center rounded-md border border-line text-ink transition-colors duration-200 hover:bg-surface"
+          className="inline-flex size-10 items-center justify-center rounded-md border border-line text-ink transition-[background-color,color] duration-200 hover:bg-surface"
         >
           <Icon aria-hidden="true" className="size-5" />
         </button>
@@ -72,7 +72,11 @@ export default function SiteHeader() {
         <p className="text-sm text-ink-muted lg:hidden">{t('header.headline')}</p>
 
         <div className="hidden flex-col items-center gap-4 text-center lg:flex">
-          <Avatar className="size-28" />
+          <Avatar
+            className="size-28"
+            zoomClassName="left-1/2 -translate-x-1/2 origin-top"
+            bridgeClassName="left-1/2 h-8 w-28 -translate-x-1/2"
+          />
           <div>
             <p className="text-xl font-semibold tracking-tight">{profile.name}</p>
             <p className="mt-2 text-sm text-ink-muted">{t('header.headline')}</p>

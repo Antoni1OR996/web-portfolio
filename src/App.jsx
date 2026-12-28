@@ -18,7 +18,7 @@ export default function App() {
         {t('a11y.skipToContent')}
       </a>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="pt-16 focus:outline-none lg:ml-72 lg:pt-0">
+      <main id="main" tabIndex={-1} className="pt-16 focus:outline-none! lg:ml-72 lg:pt-0">
         <AboutSection />
         <SkillsSection />
         <PortfolioSection />

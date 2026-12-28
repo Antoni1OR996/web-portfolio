@@ -25,6 +25,9 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang)
     document.title = translate(lang, 'meta.title')
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', translate(lang, 'meta.description'))
   }, [lang])
 
   const value = useMemo(

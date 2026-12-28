@@ -9,7 +9,10 @@ const LIMITS = {
 }
 
 const LINE_BREAKS = /[\r\n\u2028\u2029]+/g
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// Parte local: sin puntos en los extremos ni seguidos.
+// Dominio: etiquetas de letras, números y guiones, sin guion al principio ni al final.
+const EMAIL_PATTERN =
+  /^[^\s@.]+(?:\.[^\s@.]+)*@(?:[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}-]*[\p{L}\p{M}\p{N}])?\.)+[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}-]*[\p{L}\p{M}\p{N}])?$/u
 
 export function normalizeContact(values) {
   const clean = (field) => String(values?.[field] ?? '').trim()
@@ -22,22 +25,32 @@ export function normalizeContact(values) {
   }
 }
 
-// Devuelve { campo: código de error }; vacío si todo es válido.
+// Devuelve los campos no válidos en el orden del formulario; vacío si todo es válido.
 export function validateContact(values) {
   const data = normalizeContact(values)
-  const errors = {}
 
-  for (const field of CONTACT_FIELDS) {
+  return CONTACT_FIELDS.filter((field) => {
     const value = data[field]
     const { min = 0, max } = LIMITS[field]
     const badLength = value.length < min || value.length > max
     const badBreak = field !== 'message' && value.search(LINE_BREAKS) !== -1
     const badEmail = field === 'email' && !EMAIL_PATTERN.test(value)
 
-    if (badLength || badBreak || badEmail) errors[field] = field
-  }
+    return badLength || badBreak || badEmail
+  })
+}
 
-  return errors
+// Cuenta el mensaje igual que la validación: recortado y con los saltos unificados.
+export function countMessage(values) {
+  const count = normalizeContact(values).message.length
+
+  return { count, over: Math.max(0, count - LIMITS.message.max) }
+}
+
+// Clave i18n del contador según cuántos caracteres sobran.
+export function counterKey(over) {
+  if (over === 0) return 'contact.counter'
+  return over === 1 ? 'contact.counterOverOne' : 'contact.counterOver'
 }
 
 // encodeURIComponent lanza URIError ante un surrogate suelto.

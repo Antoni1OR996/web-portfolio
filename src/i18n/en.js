@@ -1,6 +1,7 @@
 const en = {
   meta: {
-    title: 'Antoni Orengo | Portfolio',
+    title: 'Antoni Orengo | Full-Stack Developer',
+    description: 'Portfolio of Antoni Orengo, web developer in training: PHP and Laravel projects, currently learning React, n8n and AI agents.',
   },
   a11y: {
     skipToContent: 'Skip to content',
@@ -13,6 +14,7 @@ const en = {
   },
   avatar: {
     alt: 'Profile photo of Antoni Orengo',
+    zoom: 'Enlarge profile photo',
   },
   nav: {
     about: 'About me',
@@ -61,6 +63,9 @@ const en = {
       subject: 'The subject must be between 3 and 120 characters.',
       message: 'Your message must be between 10 and 2000 characters.',
     },
+    counter: '{count} / 2000 characters',
+    counterOverOne: '{count} / 2000 characters: {over} over',
+    counterOver: '{count} / 2000 characters: {over} over',
     submit: 'Send message',
     opening: 'Your email app will open with the message ready to send.',
     copied: "Your message is long: I've copied it, paste it into the email.",

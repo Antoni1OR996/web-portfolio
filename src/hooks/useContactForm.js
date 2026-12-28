@@ -1,15 +1,16 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import {
-  CONTACT_FIELDS,
   composeContactEmail,
   copyToClipboard,
   validateContact,
 } from '../utils/contactForm.js'
 
 const EMPTY_VALUES = { name: '', email: '', subject: '', message: '' }
+// Margen para que la región de estado quede vacía y el aviso repetido se vuelva a anunciar.
+const NOTICE_DELAY_MS = 100
 
-// Estado del formulario. Los errores son códigos, así se traducen al cambiar de idioma.
+// Estado del formulario. Los errores son nombres de campo, así se traducen al cambiar de idioma.
 export function useContactForm(recipient) {
   const [values, setValues] = useState(EMPTY_VALUES)
   // Campos que fallaron en un envío: se revalidan mientras se escribe.
@@ -17,23 +18,32 @@ export function useContactForm(recipient) {
   // Código del aviso tras enviar: 'opening', 'copied', 'copyFailed' o null.
   const [notice, setNotice] = useState(null)
   const lastSubmit = useRef(0)
+  const noticeTimer = useRef(undefined)
 
-  const allErrors = validateContact(values)
-  const errors = Object.fromEntries(
-    watched.filter((field) => allErrors[field]).map((field) => [field, allErrors[field]]),
+  const invalid = validateContact(values)
+  const errors = watched.filter((field) => invalid.includes(field))
+
+  // Al desmontar se descarta cualquier envío o aviso pendiente.
+  useEffect(
+    () => () => {
+      lastSubmit.current += 1
+      clearTimeout(noticeTimer.current)
+    },
+    [],
   )
 
   const handleChange = (event) => {
     const { name, value } = event.target
     setValues((current) => ({ ...current, [name]: value }))
+    clearTimeout(noticeTimer.current)
     setNotice(null)
   }
 
   const handleSubmit = async (event, labels) => {
     event.preventDefault()
     const form = event.currentTarget
-    const invalid = CONTACT_FIELDS.filter((field) => allErrors[field])
     const submit = ++lastSubmit.current
+    clearTimeout(noticeTimer.current)
 
     // Se pinta antes de enfocar para que el lector anuncie ya el error del campo.
     flushSync(() => {
@@ -56,8 +66,8 @@ export function useContactForm(recipient) {
       result = copied ? 'copied' : 'copyFailed'
     }
 
-    setNotice(result)
     window.location.href = url
+    noticeTimer.current = setTimeout(setNotice, NOTICE_DELAY_MS, result)
   }
 
   return { values, errors, notice, handleChange, handleSubmit }

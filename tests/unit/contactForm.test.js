@@ -7,6 +7,8 @@ import {
   buildMailto,
   composeContactEmail,
   copyToClipboard,
+  countMessage,
+  counterKey,
   normalizeContact,
   validateContact,
 } from '../../src/utils/contactForm.js'
@@ -94,16 +96,11 @@ describe('normalizeContact', () => {
 
 describe('validateContact', () => {
   it('no devuelve errores con datos válidos', () => {
-    expect(validateContact(contact())).toEqual({})
+    expect(validateContact(contact())).toEqual([])
   })
 
   it.each([undefined, null, {}])('con %j marca los cuatro campos', (values) => {
-    expect(validateContact(values)).toEqual({
-      name: 'name',
-      email: 'email',
-      subject: 'subject',
-      message: 'message',
-    })
+    expect(validateContact(values)).toEqual(CONTACT_FIELDS)
   })
 
   it.each([
@@ -122,7 +119,7 @@ describe('validateContact', () => {
   ])('%s de %i caracteres: válido = %s', (field, length, valid) => {
     const errors = validateContact(contact({ [field]: 'x'.repeat(length) }))
 
-    expect(errors).toEqual(valid ? {} : { [field]: field })
+    expect(errors).toEqual(valid ? [] : [field])
   })
 
   it.each([
@@ -132,16 +129,16 @@ describe('validateContact', () => {
   ])('%s mide la longitud después de recortar (%i a %i)', (field, min, max) => {
     const padded = (length) => contact({ [field]: `   ${'x'.repeat(length)}   ` })
 
-    expect(validateContact(padded(min))).toEqual({})
-    expect(validateContact(padded(max))).toEqual({})
-    expect(validateContact(padded(min - 1))).toEqual({ [field]: field })
-    expect(validateContact(padded(max + 1))).toEqual({ [field]: field })
+    expect(validateContact(padded(min))).toEqual([])
+    expect(validateContact(padded(max))).toEqual([])
+    expect(validateContact(padded(min - 1))).toEqual([field])
+    expect(validateContact(padded(max + 1))).toEqual([field])
   })
 
   it('cuenta cada CRLF del mensaje como un solo carácter', () => {
     const message = `${'x'.repeat(999)}\r\n${'y'.repeat(1000)}`
 
-    expect(validateContact(contact({ message }))).toEqual({})
+    expect(validateContact(contact({ message }))).toEqual([])
   })
 
   it.each([
@@ -152,7 +149,7 @@ describe('validateContact', () => {
     'a@b.co',
     '  ana@example.com  ',
   ])('acepta el email %j', (email) => {
-    expect(validateContact(contact({ email }))).toEqual({})
+    expect(validateContact(contact({ email }))).toEqual([])
   })
 
   it.each([
@@ -170,24 +167,24 @@ describe('validateContact', () => {
     'ana@example.com\nBcc: otro@example.com',
     'ana@example.com,otro@example.com',
   ])('rechaza el email %j', (email) => {
-    expect(validateContact(contact({ email }))).toEqual({ email: 'email' })
+    expect(validateContact(contact({ email }))).toEqual(['email'])
   })
 
   it('acepta un email de 254 caracteres y rechaza uno de 255', () => {
     expect(emailOfLength(254)).toHaveLength(254)
-    expect(validateContact(contact({ email: emailOfLength(254) }))).toEqual({})
-    expect(validateContact(contact({ email: emailOfLength(255) }))).toEqual({ email: 'email' })
+    expect(validateContact(contact({ email: emailOfLength(254) }))).toEqual([])
+    expect(validateContact(contact({ email: emailOfLength(255) }))).toEqual(['email'])
   })
 
   describe.each(['name', 'subject'])('saltos de línea en %s', (field) => {
     it.each(LINE_BREAKS)('rechaza un %s interior', (_label, lineBreak) => {
       const value = `Hola${lineBreak}mundo`
 
-      expect(validateContact(contact({ [field]: value }))).toEqual({ [field]: field })
+      expect(validateContact(contact({ [field]: value }))).toEqual([field])
     })
 
     it('tolera los de los extremos porque se recortan', () => {
-      expect(validateContact(contact({ [field]: '\r\nHola mundo\u2028' }))).toEqual({})
+      expect(validateContact(contact({ [field]: '\r\nHola mundo\u2028' }))).toEqual([])
     })
 
     // search() y replace() comparten una regex con flag global.
@@ -195,21 +192,41 @@ describe('validateContact', () => {
       const values = contact({ [field]: 'Hola\nmundo' })
       buildMailto(RECIPIENT, values, labelsFor(es))
 
-      expect(validateContact(values)).toEqual({ [field]: field })
-      expect(validateContact(values)).toEqual({ [field]: field })
+      expect(validateContact(values)).toEqual([field])
+      expect(validateContact(values)).toEqual([field])
     })
   })
 
   it('permite saltos de línea en el mensaje', () => {
     const message = 'Primera línea\nSegunda\r\nTercera\u2028Cuarta'
 
-    expect(validateContact(contact({ message }))).toEqual({})
+    expect(validateContact(contact({ message }))).toEqual([])
   })
 
   it.each(CONTACT_FIELDS)('rechaza %s formado solo por espacios en blanco', (field) => {
     const blank = ' \t\n\r\u00A0\u2028'.repeat(5)
 
-    expect(validateContact(contact({ [field]: blank }))).toEqual({ [field]: field })
+    expect(validateContact(contact({ [field]: blank }))).toEqual([field])
+  })
+})
+
+describe('contador del mensaje', () => {
+  it.each([
+    [0, 0, 'contact.counter'],
+    [2000, 0, 'contact.counter'],
+    [2001, 1, 'contact.counterOverOne'],
+    [2002, 2, 'contact.counterOver'],
+  ])('con %i caracteres sobran %i y usa %s', (length, over, key) => {
+    const result = countMessage({ message: `  ${'x'.repeat(length)}  ` })
+
+    expect(result).toEqual({ count: length, over })
+    expect(counterKey(result.over)).toBe(key)
+  })
+
+  it('usa "sobra" en singular y "sobran" en plural', () => {
+    expect(es.contact.counterOverOne).toContain('sobra {over}')
+    expect(es.contact.counterOver).toContain('sobran {over}')
+    expect(en.contact.counterOverOne).toBe(en.contact.counterOver)
   })
 })
 
@@ -430,6 +447,9 @@ describe('textos ES/EN del formulario y del pie', () => {
     'contact.required',
     ...CONTACT_FIELDS.map((field) => `contact.fields.${field}`),
     ...CONTACT_FIELDS.map((field) => `contact.errors.${field}`),
+    'contact.counter',
+    'contact.counterOverOne',
+    'contact.counterOver',
     'contact.submit',
     'contact.opening',
     'contact.copied',
@@ -467,7 +487,7 @@ describe('textos ES/EN del formulario y del pie', () => {
   })
 
   it('cada código de error que produce validateContact tiene traducción', () => {
-    const codes = Object.values(validateContact({}))
+    const codes = validateContact({})
 
     expect(codes).toHaveLength(CONTACT_FIELDS.length)
     for (const code of codes) {

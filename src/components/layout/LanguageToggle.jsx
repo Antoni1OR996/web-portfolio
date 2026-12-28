@@ -19,7 +19,7 @@ export default function LanguageToggle() {
             onClick={() => setLang(code)}
             aria-pressed={isActive}
             aria-label={`${code.toUpperCase()}, ${t(`language.${code}`)}`}
-            className={`px-3 py-2 text-sm font-medium transition-colors duration-200 first:rounded-l-md last:rounded-r-md ${
+            className={`px-3 py-2 text-sm font-medium underline-offset-4 transition-[background-color,color] duration-200 first:rounded-l-md last:rounded-r-md focus-visible:z-10 focus-visible:rounded-md forced-colors:aria-pressed:underline ${
               isActive ? 'bg-ink text-ink-inverse' : 'text-ink hover:bg-surface'
             }`}
           >
