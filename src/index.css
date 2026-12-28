@@ -64,6 +64,20 @@ body {
   outline-offset: 2px;
 }
 
+/* Autocompletado monocromo: la sombra interior tapa el fondo del navegador (bg-surface)
+   sin afectar al outline de foco. Reglas separadas: un selector no soportado anularía ambas. */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  box-shadow: inset 0 0 0 1000px var(--c-surface);
+  -webkit-text-fill-color: var(--c-ink);
+}
+
+input:autofill,
+textarea:autofill {
+  box-shadow: inset 0 0 0 1000px var(--c-surface);
+  -webkit-text-fill-color: var(--c-ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -44,8 +44,36 @@ const es = {
     },
     contact: {
       title: 'Contacta',
-      placeholder: 'Contenido de la sección Contacta próximamente.',
     },
+  },
+  contact: {
+    intro: '¿Tienes una oportunidad, un proyecto o una pregunta? Escríbeme.',
+    required: 'Todos los campos son obligatorios.',
+    fields: {
+      name: 'Nombre',
+      email: 'Correo electrónico',
+      subject: 'Asunto',
+      message: 'Mensaje',
+    },
+    errors: {
+      name: 'El nombre debe tener entre 2 y 80 caracteres.',
+      email: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
+      subject: 'El asunto debe tener entre 3 y 120 caracteres.',
+      message: 'El mensaje debe tener entre 10 y 2000 caracteres.',
+    },
+    submit: 'Enviar mensaje',
+    opening: 'Se abrirá tu aplicación de correo con el mensaje preparado.',
+    copied: 'El mensaje es largo: lo he copiado, pégalo en el correo.',
+    copyFailed: 'El mensaje es largo: cópialo y pégalo en el correo.',
+    privacy: 'Usaré estos datos solo para responder a tu mensaje. Si quieres que los borre, escríbeme.',
+    links: {
+      title: 'Otras formas de contacto',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+    },
+  },
+  footer: {
+    downloadCv: 'Descargar CV (PDF)',
   },
   skills: {
     groups: {

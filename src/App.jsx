@@ -3,6 +3,7 @@ import AboutSection from './components/sections/AboutSection.jsx'
 import SkillsSection from './components/sections/SkillsSection.jsx'
 import PortfolioSection from './components/sections/PortfolioSection.jsx'
 import ContactSection from './components/sections/ContactSection.jsx'
+import SiteFooter from './components/layout/SiteFooter.jsx'
 import { useLanguage } from './hooks/useLanguage.js'
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
         <PortfolioSection />
         <ContactSection />
       </main>
+      <SiteFooter />
     </>
   )
 }

@@ -44,8 +44,36 @@ const en = {
     },
     contact: {
       title: 'Contact',
-      placeholder: 'Contact section content coming soon.',
     },
+  },
+  contact: {
+    intro: 'Do you have a role, a project or a question? Drop me a message.',
+    required: 'All fields are required.',
+    fields: {
+      name: 'Name',
+      email: 'Email',
+      subject: 'Subject',
+      message: 'Message',
+    },
+    errors: {
+      name: 'Your name must be between 2 and 80 characters.',
+      email: 'Enter a valid email, for example name@domain.com.',
+      subject: 'The subject must be between 3 and 120 characters.',
+      message: 'Your message must be between 10 and 2000 characters.',
+    },
+    submit: 'Send message',
+    opening: 'Your email app will open with the message ready to send.',
+    copied: "Your message is long: I've copied it, paste it into the email.",
+    copyFailed: 'Your message is long: copy it and paste it into the email.',
+    privacy: "I'll only use these details to reply to your message. If you want them deleted, just email me.",
+    links: {
+      title: 'Other ways to reach me',
+      linkedin: 'LinkedIn',
+      github: 'GitHub',
+    },
+  },
+  footer: {
+    downloadCv: 'Download CV (PDF, in Spanish)',
   },
   skills: {
     groups: {

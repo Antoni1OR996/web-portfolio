@@ -12,7 +12,12 @@ Registro vivo de ideas durante el desarrollo. Las ideas **no se implementan** ha
 - [ ] Alto contraste de Windows (forced colors): el selector ES/EN y el enlace activo del menú no muestran cuál está seleccionado · Sidebar · Fase 6.
 - [ ] Separar el anillo de foco del contenido tras reintentar la carga · Portfolio · Fase 6 · Propuesta: `rounded-lg focus-visible:outline-offset-8!`.
 - [ ] Mover la composición de mensajes de `PortfolioSection.jsx` a `src/utils/portfolio.js` para poder probarla · Portfolio · Fase 6.
-- [ ] Footer con botón de descarga del CV (`/cv-antoni-orengo.pdf`) · Layout · Fase 5.
+- [x] Footer con botón de descarga del CV (`/cv-antoni-orengo.pdf`) · Layout · Hecho en la Fase 5.
+
+- [ ] Contador de caracteres en el mensaje (asociado con `aria-describedby`, sin `maxlength`) · Contacta · Fase 6.
+- [ ] Volver a anunciar el aviso al reenviar sin cambios · Contacta · Fase 6.
+- [ ] Menú activo en ventanas muy altas y estrechas (p. ej. 900x2000): activar la última sección al llegar al final · `useActiveSection` · Fase 6.
+- [ ] Quitar el código redundante de errores y endurecer la validación del correo (`a@b..com`) · `contactForm.js` · Fase 6 o al conectar n8n.
 
 ## Aprobadas (asignadas a una fase)
 
